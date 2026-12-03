@@ -125,7 +125,8 @@ describe('importing a build file into the library', () => {
     const [build] = await listBuilds(db);
     expect(within(result).getByRole('link', { name: 'Open it' }).getAttribute('href')).toBe(`#/build/${build!.id}`);
     expect((await loadPacks(db)).find((p) => p.id === 'my-parts')?.parts.map((p) => p.id)).toEqual(['dl-mine']);
-  });
+    // The wait above may take up to 5 s on its own, so the test needs more than vitest's 5 s default (it timed out in CI run #15).
+  }, 20_000);
 
   it('reports a file it refuses, without saving anything', async () => {
     const user = userEvent.setup();

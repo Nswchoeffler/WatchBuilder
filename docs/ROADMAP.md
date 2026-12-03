@@ -482,7 +482,7 @@ publishes the numbers.
 | Item | When |
 |---|---|
 | ~~Commit Phases 1–3, add a GitHub remote~~ ✅ | Done |
-| CI (GitHub Actions): lint, typecheck, test, golden check, build ✅ (golden step added 2026-10-28; its first Linux run is still unconfirmed: check the Actions tab) | Phase 4 |
+| CI (GitHub Actions): lint, typecheck, test, golden check, build ✅ (golden step added 2026-10-28; confirmed passing on Linux from run #10 on. Run #15 failed on a timeout in `share.test.tsx`'s build-file import test, which now has a 20 s limit; checkout / setup-node bumped to v5 for Node 24, 2026-12-03) | Phase 4 |
 | Hosting: GitHub Pages deploy on every push to `main` ✅ (2026-11-25; checked 2026-12-03 that the site serves its assets under `/WatchBuilder/`) | Done |
 | Browser verification: manual checklist per phase until a browser test tool is chosen | Every phase |
 | Accessibility: keyboard navigation, focus states, colour contrast, SVG titles | Phase 4 onward |
