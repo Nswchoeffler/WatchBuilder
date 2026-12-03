@@ -424,6 +424,141 @@ const field: Template<'case'> = (props) => {
   );
 };
 
+/**
+ * Body of an integrated sports case: flanks curve in from full width at 3/9 to the bracelet width `endX`, ending
+ * at `endY`. The first bracelet links (drawn underneath) make up the rest of the lug-to-lug.
+ */
+function integratedBody(R: number, endX: number, endY: number): string {
+  return [
+    `M ${f(R)} 0`,
+    `C ${f(R)} ${f(-endY * 0.55)} ${f(endX + (R - endX) * 0.35)} ${f(-endY * 0.92)} ${f(endX)} ${f(-endY)}`,
+    `L ${f(-endX)} ${f(-endY)}`,
+    `C ${f(-endX - (R - endX) * 0.35)} ${f(-endY * 0.92)} ${f(-R)} ${f(-endY * 0.55)} ${f(-R)} 0`,
+    `C ${f(-R)} ${f(endY * 0.55)} ${f(-endX - (R - endX) * 0.35)} ${f(endY * 0.92)} ${f(-endX)} ${f(endY)}`,
+    `L ${f(endX)} ${f(endY)}`,
+    `C ${f(endX + (R - endX) * 0.35)} ${f(endY * 0.92)} ${f(R)} ${f(endY * 0.55)} ${f(R)} 0 Z`,
+  ].join(' ');
+}
+
+/** Rounded octagon (a superellipse), `a` wide and `b` tall, as a closed path. */
+function roundedOctagon(a: number, b: number, n = 3.2, steps = 96): string {
+  const pts = range(steps).map((i) => {
+    const t = (i / steps) * 2 * Math.PI;
+    const c = Math.cos(t);
+    const s = Math.sin(t);
+    return `${f(a * Math.sign(c) * Math.abs(c) ** (2 / n))} ${f(b * Math.sign(s) * Math.abs(s) ** (2 / n))}`;
+  });
+  return `M ${pts.join(' L ')} Z`;
+}
+
+/**
+ * Nautilus-style integrated case: a rounded-octagon "porthole" bezel brushed horizontally with a polished edge,
+ * side ears at 3 and 9, and the integrated cushion body. The crown passes through the right ear.
+ */
+const porthole: Template<'case'> = (props) => {
+  const { layout, id } = props.ctx;
+  const { part, params } = props;
+  const R = layout.caseRadius;
+  const half = layout.lugToLug / 2;
+  const metal = color(params, 'metal', '#c9ccd1');
+  const ears = choice(params, 'ears', ['yes', 'no'], 'yes') === 'yes';
+  const bezelId = id(`porthole-bezel-${part.id}`);
+  const grainClip = id(`porthole-grain-${part.id}`);
+  // Bezel: just inside the case at 3/9, a little shorter top to bottom.
+  const a = R * 0.9;
+  const b = R * 0.84;
+  const bezel = roundedOctagon(a, b);
+  const opening = layout.crystalRadius + 0.5;
+  const endY = Math.min(half, b + 2.4);
+  const endX = Math.min(R * 0.66, layout.lugWidth / 2);
+  const body = integratedBody(R, endX, endY);
+  const earW = 1.6;
+  const earH = Math.min(6, R * 0.3);
+  const earShapes = (fill: string) =>
+    ears ? [-1, 1].map((side) => <rect key={`ear${side}`} x={f(side > 0 ? R - 0.6 : -R - earW + 0.6)} y={f(-earH / 2)} width={earW} height={f(earH)} rx={0.7} fill={fill} />) : [];
+  return (
+    <g>
+      <defs>
+        <MetalGradient id={bezelId} base={metal} finish="brushed" r={a} />
+        <clipPath id={grainClip}>
+          <path d={`${bezel} M ${f(opening)} 0 A ${f(opening)} ${f(opening)} 0 1 0 ${f(-opening)} 0 A ${f(opening)} ${f(opening)} 0 1 0 ${f(opening)} 0 Z`} clipRule="evenodd" />
+        </clipPath>
+      </defs>
+      <CaseBody
+        {...props}
+        silhouette={(fill) => ({
+          shapes: [<path key="body" d={body} fill={fill} />, ...earShapes(fill)],
+          trim: { mirrors: [[1, 1]], edge: body, grain: vlines(-R, R, 0.5, -endY, endY) },
+          detail: (
+            <g>
+              <path d={bezel} fill={url(bezelId)} stroke={darken(metal, 0.5)} strokeWidth={0.22} />
+              {/* Horizontal brushing across the bezel, kept off the opening. */}
+              <g clipPath={url(grainClip)} stroke={lighten(metal, 0.75)} strokeWidth={0.07} opacity={0.4}>
+                {range(Math.floor((2 * b) / 0.4)).map((i) => {
+                  const y = -b + 0.2 + i * 0.4;
+                  return <line key={i} x1={f(-a)} y1={f(y)} x2={f(a)} y2={f(y)} />;
+                })}
+              </g>
+              <path d={bezel} fill="none" stroke={lighten(metal, 0.85)} strokeWidth={0.18} opacity={0.7} transform="scale(0.985)" />
+              <circle r={f(opening)} fill={lighten(metal, 0.3)} stroke={darken(metal, 0.45)} strokeWidth={0.15} />
+            </g>
+          ),
+        })}
+      />
+    </g>
+  );
+};
+
+/**
+ * Tuna-style case: a wide shroud round the whole case (metal or black, optionally screwed down) over a smaller
+ * body, with short lugs that only just show past it.
+ */
+const tuna: Template<'case'> = (props) => {
+  const { layout, id } = props.ctx;
+  const { part, params } = props;
+  const R = layout.caseRadius;
+  const metal = color(params, 'metal', '#c9ccd1');
+  const black = choice(params, 'shroud', ['metal', 'black'], 'metal') === 'black';
+  const screws = choice(params, 'screws', ['yes', 'no'], 'yes') === 'yes';
+  const shroudId = id(`tuna-shroud-${part.id}`);
+  // The shroud runs from just outside the bezel (the layout keeps a rim for it) to the case edge.
+  const inner = Math.min(R - 1.2, layout.bezelOuterRadius + 0.15);
+  const shroudFill = black ? '#1c1d20' : url(shroudId);
+  const screwR = (inner + R) / 2;
+  return (
+    <g>
+      <defs>
+        <MetalGradient id={shroudId} base={metal} finish="brushed" r={R} />
+      </defs>
+      <CaseBody
+        {...props}
+        silhouette={(fill) => ({
+          shapes: [<circle key="body" r={R} fill={fill} />, ...lugs(fill, R, layout.lugWidth, layout.lugToLug, 2.0, 1.2, 'lug')],
+          trim: lugTrim(R, layout.lugWidth, layout.lugToLug, 2.0, 1.2, layout.springBarY),
+          detail: (
+            <g>
+              <path d={annulus(inner, R)} fill={shroudFill} fillRule="evenodd" stroke={darken(metal, 0.55)} strokeWidth={0.25} />
+              {/* Step down from the shroud to the case top. */}
+              <circle r={f(inner)} fill="none" stroke={black ? '#000' : darken(metal, 0.45)} strokeWidth={0.3} />
+              <circle r={f(R - 0.3)} fill="none" stroke={black ? '#3a3c40' : lighten(metal, 0.7)} strokeWidth={0.18} opacity={0.7} />
+              {screws &&
+                [45, 135, 225, 315].map((deg) => {
+                  const [x, y] = polar(screwR, deg);
+                  return (
+                    <g key={deg} transform={`translate(${f(x)} ${f(y)}) rotate(${deg})`}>
+                      <circle r={0.75} fill={lighten(metal, 0.45)} stroke={darken(metal, 0.55)} strokeWidth={0.12} />
+                      <line x1={-0.5} y1={0} x2={0.5} y2={0} stroke={darken(metal, 0.6)} strokeWidth={0.18} />
+                    </g>
+                  );
+                })}
+            </g>
+          ),
+        })}
+      />
+    </g>
+  );
+};
+
 const octagon: Template<'case'> = (props) => {
   const { layout, id } = props.ctx;
   const { part, params } = props;
@@ -445,15 +580,7 @@ const octagon: Template<'case'> = (props) => {
   // the bezel's flat. The first bracelet links (drawn underneath) make up the rest of the lug-to-lug.
   const endY = Math.min(half, bezelR * Math.cos(22.5 * (Math.PI / 180)) + 2.6);
   const endX = Math.min(R * 0.66, layout.lugWidth / 2);
-  const body = [
-    `M ${f(R)} 0`,
-    `C ${f(R)} ${f(-endY * 0.55)} ${f(endX + (R - endX) * 0.35)} ${f(-endY * 0.92)} ${f(endX)} ${f(-endY)}`,
-    `L ${f(-endX)} ${f(-endY)}`,
-    `C ${f(-endX - (R - endX) * 0.35)} ${f(-endY * 0.92)} ${f(-R)} ${f(-endY * 0.55)} ${f(-R)} 0`,
-    `C ${f(-R)} ${f(endY * 0.55)} ${f(-endX - (R - endX) * 0.35)} ${f(endY * 0.92)} ${f(-endX)} ${f(endY)}`,
-    `L ${f(endX)} ${f(endY)}`,
-    `C ${f(endX + (R - endX) * 0.35)} ${f(endY * 0.92)} ${f(R)} ${f(endY * 0.55)} ${f(R)} 0 Z`,
-  ].join(' ');
+  const body = integratedBody(R, endX, endY);
 
   return (
     <g>
@@ -493,4 +620,6 @@ export const caseTemplates: Record<string, Template<'case'>> = {
   'case/cushion': cushion,
   'case/field': field,
   'case/angular': angular,
+  'case/tuna': tuna,
+  'case/porthole': porthole,
 };

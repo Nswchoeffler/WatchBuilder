@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { loadCorePack } from '../data/catalog';
+import { SAMPLE_BUILDS } from '../data/sampleBuilds';
 import { PART_TYPES, type PartType } from '../domain/schemas';
 import { TEMPLATE_CATALOG, templateInfo } from './templateCatalog';
+import { TEMPLATE_SHOWCASES } from './templateShowcases';
 import { bezelTemplates, chapterRingTemplates, crownTemplates, insertTemplates } from './templates/bezel';
 import { caseTemplates } from './templates/case';
 import { dialTemplates } from './templates/dial';
@@ -35,6 +37,21 @@ describe('template catalog', () => {
       if (part.visual.kind !== 'template') continue;
       expect(templateInfo(part.type, part.visual.template), `${part.id} uses ${part.visual.template}`).toBeDefined();
     }
+  });
+
+  it('draws every case template in a sample build or a showcase, so the golden check covers it', () => {
+    const core = loadCorePack();
+    const parts = new Map(core.parts.map((p) => [p.id, p]));
+    const drawn = new Set<string>();
+    for (const sample of SAMPLE_BUILDS) {
+      const visual = parts.get(sample.slots.case ?? '')?.visual;
+      if (visual?.kind === 'template') drawn.add(visual.template);
+    }
+    for (const show of TEMPLATE_SHOWCASES) {
+      expect(SAMPLE_BUILDS.some((s) => s.id === show.sample), `${show.id}: no sample "${show.sample}"`).toBe(true);
+      if (show.slot === 'case' && show.visual.kind === 'template') drawn.add(show.visual.template);
+    }
+    expect([...drawn].sort()).toEqual(Object.keys(caseTemplates).sort());
   });
 
   it('gives every setting a label and a usable default', () => {

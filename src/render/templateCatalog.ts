@@ -78,6 +78,12 @@ const CASE_EXTRA_PARAMS: Record<string, ParamSpec[]> = {
   'case/fluted': [{ key: 'bezel', label: 'Built-in bezel', kind: 'choice', choices: ['none', 'smooth', 'fluted'], fallback: 'none' }, BEVEL, DRILLED],
   'case/cushion': [BEVEL],
   'case/angular': [GUARDS, BEVEL],
+  'case/tuna': [
+    { key: 'shroud', label: 'Shroud', kind: 'choice', choices: ['metal', 'black'], fallback: 'metal' },
+    { key: 'screws', label: 'Shroud screws', kind: 'choice', choices: ['yes', 'no'], fallback: 'yes' },
+    BEVEL,
+  ],
+  'case/porthole': [{ key: 'ears', label: 'Side ears', kind: 'choice', choices: ['yes', 'no'], fallback: 'yes' }, BEVEL],
   'case/octagon': [BEVEL],
   'case/field': [{ key: 'bezel', label: 'Built-in bezel', kind: 'choice', choices: ['flat', 'none'], fallback: 'flat' }, BEVEL, DRILLED],
 };

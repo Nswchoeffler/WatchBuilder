@@ -26,6 +26,9 @@ export interface Layout {
 /** Defaults when a slot is empty, roughly a 40mm three-hander. */
 const DEFAULTS = { caseDiameter: 40, lugToLug: 47, lugWidth: 20, dial: 28.5, crystal: 31 };
 
+/** Width (mm) of the rim a case drawing keeps outside the bezel. A drawing choice, not a measurement. */
+const CASE_RIM: Readonly<Record<string, number>> = { 'case/tuna': 3 };
+
 export function computeLayout(parts: ResolvedParts): Layout {
   const c = parts.case;
   const caseRadius = (c?.diameter ?? DEFAULTS.caseDiameter) / 2;
@@ -36,7 +39,10 @@ export function computeLayout(parts: ResolvedParts): Layout {
   const crystalRadius = (c?.crystalSeat ?? parts.crystal?.diameter ?? DEFAULTS.crystal) / 2;
   const insert = parts.bezel?.insert;
   const bezelInnerRadius = insert ? insert.innerDiameter / 2 : crystalRadius + 0.4;
-  const bezelOuterRadius = Math.max(caseRadius - 0.35, (insert?.outerDiameter ?? 0) / 2 + 1.1);
+  // A bezel has no outer-diameter measurement, so it is drawn out to the case edge, unless the case drawing keeps
+  // a rim for itself (a Tuna-style shroud), which the bezel then sits inside.
+  const rim = c?.visual.kind === 'template' ? (CASE_RIM[c.visual.template] ?? 0) : 0;
+  const bezelOuterRadius = Math.max(caseRadius - 0.35 - rim, (insert?.outerDiameter ?? 0) / 2 + 1.1);
 
   return {
     caseRadius,

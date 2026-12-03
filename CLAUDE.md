@@ -49,5 +49,6 @@ The shell is Windows; Python is not installed, so use Node/tsx for scripts.
   `version(n)` in `src/storage/db.ts`. Old pack files must still import.
 - **New rule:** add it to the spec too. A test keeps the spec's rule list and the code in step.
 - **New drawing template:** register it in `render/templateCatalog.ts` (a test checks this) and add a sample build so the golden check covers it.
+  A template no core part uses yet goes in `render/templateShowcases.ts` instead (an existing sample with that drawing swapped in); a test requires every case template to be drawn by one or the other.
 - **Uploaded SVG** goes through the sanitiser (`domain/svg/sanitize.ts`), which rejects files with reasons rather than silently stripping them. Keep it that way.
 - **UI work needs a real browser check.** Tests run in jsdom and can't see layout. Check the change in Chrome, including at 375 px width.
