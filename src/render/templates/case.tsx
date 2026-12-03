@@ -331,6 +331,54 @@ const fluted: Template<'case'> = (props) => {
   );
 };
 
+/** Wedge-shaped crown guards: a flat-topped shoulder either side of the crown, wider where it leaves the case. */
+function angularGuards(fill: string, r: number, angle: number, size: number, crownDiameter: number) {
+  const gap = (Math.asin(Math.min(1, (crownDiameter / 2 + 0.4) / r)) * 180) / Math.PI;
+  const spread = (Math.asin(Math.min(1, (size * 1.6) / r)) * 180) / Math.PI;
+  return [-1, 1].map((side) => {
+    const pts = [polar(r - 0.6, angle + side * gap), polar(r + size, angle + side * gap), polar(r + size * 0.55, angle + side * (gap + spread * 0.55)), polar(r - 0.6, angle + side * (gap + spread))];
+    return <polygon key={`guard${side}`} points={pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' ')} fill={fill} />;
+  });
+}
+
+/**
+ * Angular dive case (Samurai-style): broad wedge lugs that run straight from a square tip far out along the case
+ * side, a light facet down the outer half of each lug, and wedge crown guards.
+ */
+const angular: Template<'case'> = (props) => {
+  const { layout } = props.ctx;
+  const R = layout.caseRadius;
+  const guards = choice(props.params, 'guards', ['yes', 'no'], 'yes') === 'yes';
+  const metal = color(props.params, 'metal', '#c9ccd1');
+  const t = 4.0;
+  const flare = 2.6;
+  const { h, xi, xo, tip } = lugGeometry(R, layout.lugWidth, layout.lugToLug, t, flare, 'angular');
+  const xr = Math.min(xi + t * flare, R * 0.95);
+  const meet = -Math.sqrt(R * R - xr * xr);
+  // Outer face of the lug, from the middle of the tip to where the outer edge meets the case.
+  const facet = `M ${f(xi + t * 0.5)} ${f(-h)} L ${f(xo - tip)} ${f(-h)} L ${f(xo)} ${f(-h + tip)} L ${f(xr)} ${f(meet)} Z`;
+  return (
+    <CaseBody
+      {...props}
+      silhouette={(fill) => ({
+        shapes: [
+          <circle key="body" r={R} fill={fill} />,
+          ...lugs(fill, R, layout.lugWidth, layout.lugToLug, t, flare, 'lug', 'angular'),
+          ...(guards ? angularGuards(fill, R, layout.crownAngle, 2.1, props.ctx.parts.crown?.diameter ?? 7) : []),
+        ],
+        trim: lugTrim(R, layout.lugWidth, layout.lugToLug, t, flare, layout.springBarY, 'angular'),
+        detail: (
+          <g fill={lighten(metal, 0.45)} opacity={0.35}>
+            {QUADRANTS.map(([sx, sy]) => (
+              <path key={`facet${sx}${sy}`} d={facet} transform={`scale(${sx} ${sy})`} />
+            ))}
+          </g>
+        ),
+      })}
+    />
+  );
+};
+
 /** Brushed flat ring with polished edges: the fixed bezel of a field / tool case. */
 function FlatRing({ inner, outer, metal, gid }: { inner: number; outer: number; metal: string; gid: string }) {
   const grain = range(Math.max(0, Math.floor((outer - inner - 0.4) / 0.3))).map((i) => inner + 0.35 + i * 0.3);
@@ -444,4 +492,5 @@ export const caseTemplates: Record<string, Template<'case'>> = {
   'case/octagon': octagon,
   'case/cushion': cushion,
   'case/field': field,
+  'case/angular': angular,
 };

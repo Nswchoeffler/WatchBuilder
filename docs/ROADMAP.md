@@ -1,6 +1,6 @@
 # Mod Watch Mockup Builder — Full Plan
 
-_Last updated 2026-12-03. Phases 0–5 done: Phase 4 verified in a browser 2026-09-22, 5.2 on 2026-09-24, and the rest of Phase 5 (part editor, packs, share links) on 2026-10-23; Phase 6.2 variant pass done 2026-09-18 (112 parts); Miyota case, ETA dial and VH31 adapter added 2026-10-27 (114 parts); sourced parts pass the same day (135 parts); 2026-10-28: golden images, perf budget, picker thumbnails, dial print, uploaded lume, NH39 / NH70 / NH72 with schema v3 (140 parts, 30 rules); 2026-11-08: Miyota 8215 case abandoned, three unverified cases with placeholder crystals (150 parts), then the octagon dial sourced with four colour variants and elongated hands (155 parts); 2026-11-25: deployed to GitHub Pages; 2026-12-03: docs caught up, then a `case/field` drawing for the two field cases (713 tests, 21 sample builds)._
+_Last updated 2026-12-03. Phases 0–5 done: Phase 4 verified in a browser 2026-09-22, 5.2 on 2026-09-24, and the rest of Phase 5 (part editor, packs, share links) on 2026-10-23; Phase 6.2 variant pass done 2026-09-18 (112 parts); Miyota case, ETA dial and VH31 adapter added 2026-10-27 (114 parts); sourced parts pass the same day (135 parts); 2026-10-28: golden images, perf budget, picker thumbnails, dial print, uploaded lume, NH39 / NH70 / NH72 with schema v3 (140 parts, 30 rules); 2026-11-08: Miyota 8215 case abandoned, three unverified cases with placeholder crystals (150 parts), then the octagon dial sourced with four colour variants and elongated hands (155 parts); 2026-11-25: deployed to GitHub Pages; 2026-12-03: docs caught up, then `case/field` and `case/angular` drawings and an editor-preview fix (718 tests, 22 sample builds)._
 
 ## 1. Context
 
@@ -28,7 +28,7 @@ A tool for designing mockups of modded watches from real parts: movement, case, 
 
 - **Hosted:** https://nswchoeffler.github.io/WatchBuilder/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`; `vite.config.ts` reads `PAGES_BASE`, so local dev stays at `/`). Storage is per origin: builds and packs made on `localhost` don't appear on the hosted site. Move them with pack and build exports.
 - **Runs:** `npm run dev` → Builds library (`#/builds`), builder (`#/build/:id`), compare (`#/compare?ids=…`), parts catalog (`#/catalog`), packs (`#/packs`), shared build (`#/share/…`), part editor (`#/part/new?type=…`, `#/part/:packId/:partId`).
-- **Checks:** `npm test` (713 tests), `npm run lint`, `npm run build`, `npm run golden:check` (sample drawings against `test/golden/`; `npm run golden:update` to accept an intended change), `npm run bench` (performance), `npm run previews` (renders sample builds to PNG via resvg), `npm run catalog:report -- --out docs/catalog-report.md` (catalog coverage report).
+- **Checks:** `npm test` (718 tests), `npm run lint`, `npm run build`, `npm run golden:check` (sample drawings against `test/golden/`; `npm run golden:update` to accept an intended change), `npm run bench` (performance), `npm run previews` (renders sample builds to PNG via resvg), `npm run catalog:report -- --out docs/catalog-report.md` (catalog coverage report).
 - **Git:** committed on `main`, remote github.com/Nswchoeffler/WatchBuilder (private). CI in `.github/workflows/ci.yml`, Pages deploy in `.github/workflows/pages.yml`.
 - **Browser-verified 2026-09-22:** all five Phase 4 acceptance criteria plus PNG export, walked through by the user in a real browser. Automated tests still run in jsdom and drawings are still reviewed via resvg previews, so new UI work needs its own browser pass.
 - **Browser-verified 2026-10-23:** all four Phase 5 acceptance criteria (see 5.5), driven in Chrome. That run found and fixed two bugs:
@@ -180,6 +180,8 @@ Saving creates the **"My Parts"** pack on first use and bumps its patch version 
   every keystroke, hiding the problem being introduced. "Re-pick parts" refreshes them on demand.
 - **Drawing tab:** template picker + settings, driven by `render/templateCatalog.ts` (labels and defaults for each template's
   params). A test keeps it in step with the renderer's registries and with every template the core catalog uses.
+
+**Preview fix (2026-12-03):** filling the reference build one slot at a time could dead-end (a Field 38 copy found no dial after an early movement pick); `referenceBuild` now falls back to the catalog report's `findBuilds`, capped by `maxSteps`.
 
 **Known gaps:** ~~no pack picker~~ and ~~no warning when deleting a used part~~ (both fixed in 5.3); no functional browser check yet (the editor's layout was checked at 375 px on 2026-09-22, but no part has been authored and saved in a real browser).
 
@@ -362,7 +364,7 @@ wasn't available).
     (only the bezel insert one).
   - Lucius Atelier **SKX013 Diver 38 Ultra Thin** (38, 40 with guards, 46 lug-to-lug, 10.86 / 11.36 / 11.76 by caseback, lugs 20,
     28.5 dials, SKX013-spec chapter ring required, 7 mm SKX crowns, crown at 3:00, NH Type M only). Its bezel, insert and crystal are
-    exclusive and pre-fitted, with no sizes published. It is also the first case limited to Type M movements, which the schema can't express.
+    exclusive and pre-fitted, with no sizes published. It is also the first case limited to Type M movements, which the schema can't express. (2026-12-03: "Type M" is the NH centre-post height; the NH70 note gives 7.59 total with the type M post, 7.99 with the tall one. Modelling it needs each movement's post variants from Seiko's sheets, so it waits on research; until then `maxMovementStack` stands in.)
   - Tandorio **40.5 Submariner** (40.5 / 48.5 / 13 / lugs 20, dial 28.5–29, insert 38 × 30.5) and GE Watch Parts **40 sub**
     (40 / 13.2 / dial 28.5 / insert 38 × 30.6): both close to the Sub-style 40, neither gives crystal, crown position or tube.
 
@@ -399,7 +401,7 @@ Movements and cases unchanged at 9 and 6.
 what they supply. Nothing is estimated into the catalog.
 
 - **Movements:** ~~NH39, NH70/NH72~~ ✅ (2026-10-28, see below), ~~Miyota 9039~~ ✅, SW200 variants; `feetSystem` angle data once measured.
-- **Cases (templates + reference products):** Turtle-style cushion, Tuna-style shroud, Samurai-style angular, SKX013-style 38mm, field/pilot, Explorer-style 36/39, Nautilus-style integrated.
+- **Cases (templates + reference products):** ~~Turtle-style cushion~~ ✅, Tuna-style shroud, ~~Samurai-style angular~~ ✅ (`case/angular`, 2026-12-03: wedge lugs with a facet, wedge crown guards; `cs-angular43-30`, sample `angular-diver`), ~~SKX013-style 38mm~~ ✅, ~~field~~ ✅ (`case/field`, 2026-12-03)/pilot, Explorer-style 36/39, Nautilus-style integrated.
 - **Dials:** Explorer 3-6-9, pilot type A/B, California, sector, fumé gradient, guilloché; open-worked dials for skeleton movements; dial logo/text controls.
 - **Bezels & inserts:** smooth polished bezel, 12-hour, countdown, compass, tachymeter; bezel rotation setting in the preview.
 - **Hands:** snowflake, plongeur, cathedral, syringe, arrow.

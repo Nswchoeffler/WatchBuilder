@@ -246,7 +246,7 @@ export const cases: SeedPart<'case'>[] = [
     thickness: 12,
     lugWidth: 22,
     crownSteps: 0,
-    visual: tpl('case/diver', { finish: 'brushed', metal: '#c9ccd1', bevel: 'wide' }),
+    visual: tpl('case/angular', { finish: 'brushed', metal: '#c9ccd1', bevel: 'narrow' }),
   },
   {
     ...skx007Fit,

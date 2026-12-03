@@ -77,6 +77,7 @@ const CASE_EXTRA_PARAMS: Record<string, ParamSpec[]> = {
   'case/sub': [GUARDS, BEVEL, DRILLED],
   'case/fluted': [{ key: 'bezel', label: 'Built-in bezel', kind: 'choice', choices: ['none', 'smooth', 'fluted'], fallback: 'none' }, BEVEL, DRILLED],
   'case/cushion': [BEVEL],
+  'case/angular': [GUARDS, BEVEL],
   'case/octagon': [BEVEL],
   'case/field': [{ key: 'bezel', label: 'Built-in bezel', kind: 'choice', choices: ['flat', 'none'], fallback: 'flat' }, BEVEL, DRILLED],
 };

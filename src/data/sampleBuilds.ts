@@ -189,4 +189,13 @@ export const SAMPLE_BUILDS: SampleBuild[] = [
       crystal: 'cy-field38-flat', crown: 'cw-skx013-coin-6', strap: 'st-leather-20-brown',
     },
   },
+  {
+    id: 'angular-diver',
+    name: 'Angular Diver 43, Compass Bezel',
+    slots: {
+      case: 'cs-angular43-30', movement: 'mv-nh38', dial: 'dl-california-black', hands: 'hd-nh-plongeur', bezel: 'bz-diver42-sloped',
+      bezelInsert: 'in-diver42-compass-black', chapterRing: 'cr-diver42-silver', crystal: 'cy-diver42-dd', crown: 'cw-diver42',
+      strap: 'st-rubber-22-black',
+    },
+  },
 ];
