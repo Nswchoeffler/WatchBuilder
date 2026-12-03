@@ -1,6 +1,6 @@
 # Mod Watch Mockup Builder — Full Plan
 
-_Last updated 2026-11-08. Phases 0–5 done: Phase 4 verified in a browser 2026-09-22, 5.2 on 2026-09-24, and the rest of Phase 5 (part editor, packs, share links) on 2026-10-23; Phase 6.2 variant pass done 2026-09-18 (112 parts); Miyota case, ETA dial and VH31 adapter added 2026-10-27 (114 parts); sourced parts pass the same day (135 parts); 2026-10-28: golden images, perf budget, picker thumbnails, dial print, uploaded lume, NH39 / NH70 / NH72 with schema v3 (140 parts, 30 rules); 2026-11-08: Miyota 8215 case abandoned, three unverified cases with placeholder crystals (150 parts)._
+_Last updated 2026-12-03. Phases 0–5 done: Phase 4 verified in a browser 2026-09-22, 5.2 on 2026-09-24, and the rest of Phase 5 (part editor, packs, share links) on 2026-10-23; Phase 6.2 variant pass done 2026-09-18 (112 parts); Miyota case, ETA dial and VH31 adapter added 2026-10-27 (114 parts); sourced parts pass the same day (135 parts); 2026-10-28: golden images, perf budget, picker thumbnails, dial print, uploaded lume, NH39 / NH70 / NH72 with schema v3 (140 parts, 30 rules); 2026-11-08: Miyota 8215 case abandoned, three unverified cases with placeholder crystals (150 parts), then the octagon dial sourced with four colour variants and elongated hands (155 parts); 2026-11-25: deployed to GitHub Pages; 2026-12-03: docs caught up (709 tests, 20 sample builds)._
 
 ## 1. Context
 
@@ -26,9 +26,10 @@ A tool for designing mockups of modded watches from real parts: movement, case, 
 
 ## 2. Current state (Phases 0–5 done)
 
+- **Hosted:** https://nswchoeffler.github.io/WatchBuilder/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`; `vite.config.ts` reads `PAGES_BASE`, so local dev stays at `/`). Storage is per origin: builds and packs made on `localhost` don't appear on the hosted site. Move them with pack and build exports.
 - **Runs:** `npm run dev` → Builds library (`#/builds`), builder (`#/build/:id`), compare (`#/compare?ids=…`), parts catalog (`#/catalog`), packs (`#/packs`), shared build (`#/share/…`), part editor (`#/part/new?type=…`, `#/part/:packId/:partId`).
-- **Checks:** `npm test` (677 tests), `npm run lint`, `npm run build`, `npm run golden:check` (sample drawings against `test/golden/`; `npm run golden:update` to accept an intended change), `npm run bench` (performance), `npm run previews` (renders sample builds to PNG via resvg).
-- **Git:** committed on `main`, remote github.com/Nswchoeffler/WatchBuilder (private). CI in `.github/workflows/ci.yml`.
+- **Checks:** `npm test` (709 tests), `npm run lint`, `npm run build`, `npm run golden:check` (sample drawings against `test/golden/`; `npm run golden:update` to accept an intended change), `npm run bench` (performance), `npm run previews` (renders sample builds to PNG via resvg), `npm run catalog:report -- --out docs/catalog-report.md` (catalog coverage report).
+- **Git:** committed on `main`, remote github.com/Nswchoeffler/WatchBuilder (private). CI in `.github/workflows/ci.yml`, Pages deploy in `.github/workflows/pages.yml`.
 - **Browser-verified 2026-09-22:** all five Phase 4 acceptance criteria plus PNG export, walked through by the user in a real browser. Automated tests still run in jsdom and drawings are still reviewed via resvg previews, so new UI work needs its own browser pass.
 - **Browser-verified 2026-10-23:** all four Phase 5 acceptance criteria (see 5.5), driven in Chrome. That run found and fixed two bugs:
   the stored core pack was only refreshed on a version bump, so browsers that had the app before the 6.2 variant pass
@@ -455,7 +456,7 @@ publishes the numbers.
 - **Supabase:** auth (email/OAuth), Postgres tables for packs, parts, builds, assets (Storage bucket for SVGs), row-level security.
 - **Sync:** IndexedDB stays the working copy; background sync of the user's builds/packs; public catalog pulled and cached locally (offline still works).
 - **Moderation:** submitted parts enter a review queue (measurement sources required, sanitiser re-run server-side); approved parts publish to the shared catalog with contributor credit.
-- **Deploy:** static front end on Vercel; preview deploys per branch.
+- **Deploy:** the static front end stays on GitHub Pages (user decision 2026-11-25: no Vercel). Per-branch previews would need another route.
 
 ### 7.2 Community features
 - Public build pages with shareable URLs and OG images (rendered PNG), fork/remix a build, simple collections.
@@ -481,7 +482,8 @@ publishes the numbers.
 | Item | When |
 |---|---|
 | ~~Commit Phases 1–3, add a GitHub remote~~ ✅ | Done |
-| CI (GitHub Actions): lint, typecheck, test, golden check, build ✅ (golden step added 2026-10-28; confirm its first Linux run) | Phase 4 |
+| CI (GitHub Actions): lint, typecheck, test, golden check, build ✅ (golden step added 2026-10-28; its first Linux run is still unconfirmed: check the Actions tab) | Phase 4 |
+| Hosting: GitHub Pages deploy on every push to `main` ✅ (2026-11-25; checked 2026-12-03 that the site serves its assets under `/WatchBuilder/`) | Done |
 | Browser verification: manual checklist per phase until a browser test tool is chosen | Every phase |
 | Accessibility: keyboard navigation, focus states, colour contrast, SVG titles | Phase 4 onward |
 | Performance budget: < 50 ms re-evaluate, < 100 ms render of a build, JS bundle watched (189.5 KB gzip main chunk on 2026-10-28, plus the lazily loaded sanitiser). Measured 2026-10-28 (`npm run bench`): evaluate ≈ 0.02 ms, worst picker slot ≈ 0.2 ms, render 1–17 ms (sunburst / fluted dials slowest); `src/domain/rules/perf.test.ts` fails at 50 ms | Phase 4 onward |
@@ -504,7 +506,7 @@ publishes the numbers.
 ## 10. Open decisions
 
 1. ~~**Commit & remote**~~ ✅ private GitHub repo.
-2. ~~**Hosting the personal version**~~ decided 2026-10-28: **local only** for now; no static deploy. Hosting returns with Phase 7.
+2. ~~**Hosting the personal version**~~ decided 2026-11-25: **GitHub Pages** at `/WatchBuilder/`, replacing the 2026-10-28 "local only" decision; Vercel declined. Still no backend until Phase 7.
 3. **Preview style:** keep the current shaded look, or offer a flat "technical drawing" mode as well?
 4. **Parts you own:** any real cases/dials/movements to use as reference products and calipers for Phase 6?
 
