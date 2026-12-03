@@ -1,0 +1,462 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -45.25 48 90.5" role="img" aria-label="Field 38, Pilot on Leather" data-mm-width="48" data-mm-height="90.5">
+<title>Field 38, Pilot on Leather</title>
+<defs>
+<clipPath id="field-pilot-leather-dial-clip">
+<circle r="16.15">
+</circle>
+</clipPath>
+</defs>
+<g data-layer="strap" data-part="st-leather-20-brown">
+<g id="field-pilot-leather-strap-top">
+<g>
+<defs>
+</defs>
+<path d="M -10 -11.4 L 10 -11.4 L 9 -45.25 L -9 -45.25 Z" fill="#6b4428" stroke="#3b2516" stroke-width="0.15">
+</path>
+<g stroke="#ae9889" stroke-width="0.12" stroke-dasharray="0.6 0.4" fill="none">
+<path d="M -9.1 -11.4 L -8.1 -45.25">
+</path>
+<path d="M 9.1 -11.4 L 8.1 -45.25">
+</path>
+</g>
+</g>
+</g>
+<use href="#field-pilot-leather-strap-top" transform="scale(1 -1)">
+</use>
+</g>
+<g data-layer="crown" data-part="cw-skx013-coin-6" transform="rotate(23.225806451612897)">
+<g>
+<defs>
+<linearGradient id="field-pilot-leather-crown-cw-skx013-coin-6" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#eaebed">
+</stop>
+<stop offset="0.45" stop-color="#d4d7db">
+</stop>
+<stop offset="1" stop-color="#757678">
+</stop>
+</linearGradient>
+</defs>
+<rect x="18.6" y="-1.32" width="1.2" height="2.64" fill="#9fa1a4">
+</rect>
+<rect x="19.5" y="-3" width="2.8" height="6" rx="0.9" fill="url(#field-pilot-leather-crown-cw-skx013-coin-6)" stroke="#5f6163" stroke-width="0.15">
+</rect>
+<g stroke="#6a6c6e" stroke-width="0.07">
+<line x1="19.65" y1="-2.6" x2="22.05" y2="-2.6">
+</line>
+<line x1="19.65" y1="-2.2" x2="22.05" y2="-2.2">
+</line>
+<line x1="19.65" y1="-1.8" x2="22.05" y2="-1.8">
+</line>
+<line x1="19.65" y1="-1.4" x2="22.05" y2="-1.4">
+</line>
+<line x1="19.65" y1="-1" x2="22.05" y2="-1">
+</line>
+<line x1="19.65" y1="-0.6" x2="22.05" y2="-0.6">
+</line>
+<line x1="19.65" y1="-0.2" x2="22.05" y2="-0.2">
+</line>
+<line x1="19.65" y1="0.2" x2="22.05" y2="0.2">
+</line>
+<line x1="19.65" y1="0.6" x2="22.05" y2="0.6">
+</line>
+<line x1="19.65" y1="1" x2="22.05" y2="1">
+</line>
+<line x1="19.65" y1="1.4" x2="22.05" y2="1.4">
+</line>
+<line x1="19.65" y1="1.8" x2="22.05" y2="1.8">
+</line>
+<line x1="19.65" y1="2.2" x2="22.05" y2="2.2">
+</line>
+<line x1="19.65" y1="2.6" x2="22.05" y2="2.6">
+</line>
+</g>
+</g>
+</g>
+<g data-layer="case" data-part="cs-field38-38">
+<g>
+<defs>
+<linearGradient id="field-pilot-leather-case-metal-cs-field38-38" gradientUnits="userSpaceOnUse" x1="-23.25" y1="-23.25" x2="23.25" y2="23.25">
+<stop offset="0" stop-color="#dedfe2">
+</stop>
+<stop offset="0.3" stop-color="#c9ccd1">
+</stop>
+<stop offset="0.55" stop-color="#9d9fa3">
+</stop>
+<stop offset="0.78" stop-color="#d5d7db">
+</stop>
+<stop offset="1" stop-color="#a5a7ab">
+</stop>
+</linearGradient>
+<radialGradient id="field-pilot-leather-case-flange-cs-field38-38" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="16.2">
+<stop offset="0.8" stop-color="#3c3d3f">
+</stop>
+<stop offset="1" stop-color="#838588">
+</stop>
+</radialGradient>
+<clipPath id="field-pilot-leather-case-clip-cs-field38-38">
+<circle r="19" fill="url(#field-pilot-leather-case-metal-cs-field38-38)">
+</circle>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="url(#field-pilot-leather-case-metal-cs-field38-38)" transform="scale(1 1)">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="url(#field-pilot-leather-case-metal-cs-field38-38)" transform="scale(-1 1)">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="url(#field-pilot-leather-case-metal-cs-field38-38)" transform="scale(1 -1)">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="url(#field-pilot-leather-case-metal-cs-field38-38)" transform="scale(-1 -1)">
+</path>
+</clipPath>
+<clipPath id="field-pilot-leather-case-outside-cs-field38-38">
+<path d="M -100 -100 H 100 V 100 H -100 Z M 19 0 A 19 19 0 1 0 -19 0 A 19 19 0 1 0 19 0 Z" clip-rule="evenodd">
+</path>
+</clipPath>
+</defs>
+<g stroke="#5a5c5e" stroke-width="0.35" stroke-linejoin="round">
+<circle r="19" fill="#5a5c5e">
+</circle>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="#5a5c5e" transform="scale(1 1)">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="#5a5c5e" transform="scale(-1 1)">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="#5a5c5e" transform="scale(1 -1)">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="#5a5c5e" transform="scale(-1 -1)">
+</path>
+</g>
+<g>
+<circle r="19" fill="url(#field-pilot-leather-case-metal-cs-field38-38)">
+</circle>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="url(#field-pilot-leather-case-metal-cs-field38-38)" transform="scale(1 1)">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="url(#field-pilot-leather-case-metal-cs-field38-38)" transform="scale(-1 1)">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="url(#field-pilot-leather-case-metal-cs-field38-38)" transform="scale(1 -1)">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45 Z" fill="url(#field-pilot-leather-case-metal-cs-field38-38)" transform="scale(-1 -1)">
+</path>
+</g>
+<g>
+<g clip-path="url(#field-pilot-leather-case-clip-cs-field38-38)">
+<g clip-path="url(#field-pilot-leather-case-outside-cs-field38-38)">
+<g transform="scale(1 1)" fill="none" stroke-linejoin="round">
+<path d="M 10.4 -23.25 L 10.4 -10.45 M 10.8 -23.25 L 10.8 -10.45 M 11.2 -23.25 L 11.2 -10.45 M 11.6 -23.25 L 11.6 -10.45 M 12 -23.25 L 12 -10.45 M 12.4 -23.25 L 12.4 -10.45" stroke="#f2f2f4" stroke-width="0.07" opacity="0.4">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45" stroke="#656669" stroke-width="1.2" opacity="0.4">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45" stroke="#ecedef" stroke-width="1" opacity="0.8">
+</path>
+</g>
+<g transform="scale(-1 1)" fill="none" stroke-linejoin="round">
+<path d="M 10.4 -23.25 L 10.4 -10.45 M 10.8 -23.25 L 10.8 -10.45 M 11.2 -23.25 L 11.2 -10.45 M 11.6 -23.25 L 11.6 -10.45 M 12 -23.25 L 12 -10.45 M 12.4 -23.25 L 12.4 -10.45" stroke="#f2f2f4" stroke-width="0.07" opacity="0.4">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45" stroke="#656669" stroke-width="1.2" opacity="0.4">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45" stroke="#ecedef" stroke-width="1" opacity="0.8">
+</path>
+</g>
+<g transform="scale(1 -1)" fill="none" stroke-linejoin="round">
+<path d="M 10.4 -23.25 L 10.4 -10.45 M 10.8 -23.25 L 10.8 -10.45 M 11.2 -23.25 L 11.2 -10.45 M 11.6 -23.25 L 11.6 -10.45 M 12 -23.25 L 12 -10.45 M 12.4 -23.25 L 12.4 -10.45" stroke="#f2f2f4" stroke-width="0.07" opacity="0.4">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45" stroke="#656669" stroke-width="1.2" opacity="0.4">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45" stroke="#ecedef" stroke-width="1" opacity="0.8">
+</path>
+</g>
+<g transform="scale(-1 -1)" fill="none" stroke-linejoin="round">
+<path d="M 10.4 -23.25 L 10.4 -10.45 M 10.8 -23.25 L 10.8 -10.45 M 11.2 -23.25 L 11.2 -10.45 M 11.6 -23.25 L 11.6 -10.45 M 12 -23.25 L 12 -10.45 M 12.4 -23.25 L 12.4 -10.45" stroke="#f2f2f4" stroke-width="0.07" opacity="0.4">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45" stroke="#656669" stroke-width="1.2" opacity="0.4">
+</path>
+<path d="M 10 -10.45 L 10 -22.8 L 10.45 -23.25 L 12.35 -23.25 L 12.8 -22.8 L 15.6 -10.846 L 15.6 -10.45" stroke="#ecedef" stroke-width="1" opacity="0.8">
+</path>
+</g>
+</g>
+</g>
+</g>
+<g>
+<defs>
+<linearGradient id="field-pilot-leather-case-bezel-cs-field38-38" gradientUnits="userSpaceOnUse" x1="-18.65" y1="-18.65" x2="18.65" y2="18.65">
+<stop offset="0" stop-color="#dedfe2">
+</stop>
+<stop offset="0.3" stop-color="#c9ccd1">
+</stop>
+<stop offset="0.55" stop-color="#9d9fa3">
+</stop>
+<stop offset="0.78" stop-color="#d5d7db">
+</stop>
+<stop offset="1" stop-color="#a5a7ab">
+</stop>
+</linearGradient>
+</defs>
+<path d="M -18.65 0 A 18.65 18.65 0 1 0 18.65 0 A 18.65 18.65 0 1 0 -18.65 0 Z M -16.15 0 A 16.15 16.15 0 1 0 16.15 0 A 16.15 16.15 0 1 0 -16.15 0 Z" fill="url(#field-pilot-leather-case-bezel-cs-field38-38)" fill-rule="evenodd" stroke="#656669" stroke-width="0.18">
+</path>
+<g fill="none" stroke="#f2f2f4" stroke-width="0.06" opacity="0.35">
+<circle r="16.5">
+</circle>
+<circle r="16.8">
+</circle>
+<circle r="17.1">
+</circle>
+<circle r="17.4">
+</circle>
+<circle r="17.7">
+</circle>
+<circle r="18">
+</circle>
+<circle r="18.3">
+</circle>
+</g>
+<circle r="16.3" fill="none" stroke="#f7f7f8" stroke-width="0.22" opacity="0.85">
+</circle>
+<circle r="18.53" fill="none" stroke="#eff0f1" stroke-width="0.16" opacity="0.6">
+</circle>
+</g>
+<circle r="16.2" fill="url(#field-pilot-leather-case-flange-cs-field38-38)">
+</circle>
+</g>
+</g>
+<g clip-path="url(#field-pilot-leather-dial-clip)">
+<g data-layer="dial" data-part="dl-pilot-black">
+<g>
+<defs>
+<filter id="field-pilot-leather-dial-shadow-dl-pilot-black" x="-50%" y="-50%" width="200%" height="200%">
+<feDropShadow dx="0.12" dy="0.18" stdDeviation="0.12" flood-color="#000" flood-opacity="0.5">
+</feDropShadow>
+</filter>
+</defs>
+<circle r="14.25" fill="#15161a">
+</circle>
+<g>
+<defs>
+<radialGradient id="field-pilot-leather-dial-vignette-dl-pilot-black" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="14.25">
+<stop offset="0" stop-color="#fff" stop-opacity="0.04">
+</stop>
+<stop offset="0.7" stop-color="#000" stop-opacity="0">
+</stop>
+<stop offset="1" stop-color="#000" stop-opacity="0.28">
+</stop>
+</radialGradient>
+</defs>
+<circle r="14.25" fill="url(#field-pilot-leather-dial-vignette-dl-pilot-black)">
+</circle>
+</g>
+<g stroke="#f2f2ef" opacity="0.75">
+<line x1="0" y1="-13.324" x2="0" y2="-14.107" stroke-width="0.18">
+</line>
+<line x1="1.423" y1="-13.534" x2="1.475" y2="-14.03" stroke-width="0.08">
+</line>
+<line x1="2.829" y1="-13.311" x2="2.933" y2="-13.799" stroke-width="0.08">
+</line>
+<line x1="4.205" y1="-12.943" x2="4.359" y2="-13.417" stroke-width="0.08">
+</line>
+<line x1="5.535" y1="-12.432" x2="5.738" y2="-12.888" stroke-width="0.08">
+</line>
+<line x1="6.662" y1="-11.539" x2="7.054" y2="-12.217" stroke-width="0.18">
+</line>
+<line x1="7.999" y1="-11.01" x2="8.292" y2="-11.413" stroke-width="0.08">
+</line>
+<line x1="9.106" y1="-10.113" x2="9.44" y2="-10.484" stroke-width="0.08">
+</line>
+<line x1="10.113" y1="-9.106" x2="10.484" y2="-9.44" stroke-width="0.08">
+</line>
+<line x1="11.01" y1="-7.999" x2="11.413" y2="-8.292" stroke-width="0.08">
+</line>
+<line x1="11.539" y1="-6.662" x2="12.217" y2="-7.054" stroke-width="0.18">
+</line>
+<line x1="12.432" y1="-5.535" x2="12.888" y2="-5.738" stroke-width="0.08">
+</line>
+<line x1="12.943" y1="-4.205" x2="13.417" y2="-4.359" stroke-width="0.08">
+</line>
+<line x1="13.311" y1="-2.829" x2="13.799" y2="-2.933" stroke-width="0.08">
+</line>
+<line x1="13.534" y1="-1.423" x2="14.03" y2="-1.475" stroke-width="0.08">
+</line>
+<line x1="13.324" y1="0" x2="14.107" y2="0" stroke-width="0.18">
+</line>
+<line x1="13.534" y1="1.423" x2="14.03" y2="1.475" stroke-width="0.08">
+</line>
+<line x1="13.311" y1="2.829" x2="13.799" y2="2.933" stroke-width="0.08">
+</line>
+<line x1="12.943" y1="4.205" x2="13.417" y2="4.359" stroke-width="0.08">
+</line>
+<line x1="12.432" y1="5.535" x2="12.888" y2="5.738" stroke-width="0.08">
+</line>
+<line x1="11.539" y1="6.662" x2="12.217" y2="7.054" stroke-width="0.18">
+</line>
+<line x1="11.01" y1="7.999" x2="11.413" y2="8.292" stroke-width="0.08">
+</line>
+<line x1="10.113" y1="9.106" x2="10.484" y2="9.44" stroke-width="0.08">
+</line>
+<line x1="9.106" y1="10.113" x2="9.44" y2="10.484" stroke-width="0.08">
+</line>
+<line x1="7.999" y1="11.01" x2="8.292" y2="11.413" stroke-width="0.08">
+</line>
+<line x1="6.662" y1="11.539" x2="7.054" y2="12.217" stroke-width="0.18">
+</line>
+<line x1="5.535" y1="12.432" x2="5.738" y2="12.888" stroke-width="0.08">
+</line>
+<line x1="4.205" y1="12.943" x2="4.359" y2="13.417" stroke-width="0.08">
+</line>
+<line x1="2.829" y1="13.311" x2="2.933" y2="13.799" stroke-width="0.08">
+</line>
+<line x1="1.423" y1="13.534" x2="1.475" y2="14.03" stroke-width="0.08">
+</line>
+<line x1="0" y1="13.324" x2="0" y2="14.107" stroke-width="0.18">
+</line>
+<line x1="-1.423" y1="13.534" x2="-1.475" y2="14.03" stroke-width="0.08">
+</line>
+<line x1="-2.829" y1="13.311" x2="-2.933" y2="13.799" stroke-width="0.08">
+</line>
+<line x1="-4.205" y1="12.943" x2="-4.359" y2="13.417" stroke-width="0.08">
+</line>
+<line x1="-5.535" y1="12.432" x2="-5.738" y2="12.888" stroke-width="0.08">
+</line>
+<line x1="-6.662" y1="11.539" x2="-7.054" y2="12.217" stroke-width="0.18">
+</line>
+<line x1="-7.999" y1="11.01" x2="-8.292" y2="11.413" stroke-width="0.08">
+</line>
+<line x1="-9.106" y1="10.113" x2="-9.44" y2="10.484" stroke-width="0.08">
+</line>
+<line x1="-10.113" y1="9.106" x2="-10.484" y2="9.44" stroke-width="0.08">
+</line>
+<line x1="-11.01" y1="7.999" x2="-11.413" y2="8.292" stroke-width="0.08">
+</line>
+<line x1="-11.539" y1="6.662" x2="-12.217" y2="7.054" stroke-width="0.18">
+</line>
+<line x1="-12.432" y1="5.535" x2="-12.888" y2="5.738" stroke-width="0.08">
+</line>
+<line x1="-12.943" y1="4.205" x2="-13.417" y2="4.359" stroke-width="0.08">
+</line>
+<line x1="-13.311" y1="2.829" x2="-13.799" y2="2.933" stroke-width="0.08">
+</line>
+<line x1="-13.534" y1="1.423" x2="-14.03" y2="1.475" stroke-width="0.08">
+</line>
+<line x1="-13.324" y1="0" x2="-14.107" y2="0" stroke-width="0.18">
+</line>
+<line x1="-13.534" y1="-1.423" x2="-14.03" y2="-1.475" stroke-width="0.08">
+</line>
+<line x1="-13.311" y1="-2.829" x2="-13.799" y2="-2.933" stroke-width="0.08">
+</line>
+<line x1="-12.943" y1="-4.205" x2="-13.417" y2="-4.359" stroke-width="0.08">
+</line>
+<line x1="-12.432" y1="-5.535" x2="-12.888" y2="-5.738" stroke-width="0.08">
+</line>
+<line x1="-11.539" y1="-6.662" x2="-12.217" y2="-7.054" stroke-width="0.18">
+</line>
+<line x1="-11.01" y1="-7.999" x2="-11.413" y2="-8.292" stroke-width="0.08">
+</line>
+<line x1="-10.113" y1="-9.106" x2="-10.484" y2="-9.44" stroke-width="0.08">
+</line>
+<line x1="-9.106" y1="-10.113" x2="-9.44" y2="-10.484" stroke-width="0.08">
+</line>
+<line x1="-7.999" y1="-11.01" x2="-8.292" y2="-11.413" stroke-width="0.08">
+</line>
+<line x1="-6.662" y1="-11.539" x2="-7.054" y2="-12.217" stroke-width="0.18">
+</line>
+<line x1="-5.535" y1="-12.432" x2="-5.738" y2="-12.888" stroke-width="0.08">
+</line>
+<line x1="-4.205" y1="-12.943" x2="-4.359" y2="-13.417" stroke-width="0.08">
+</line>
+<line x1="-2.829" y1="-13.311" x2="-2.933" y2="-13.799" stroke-width="0.08">
+</line>
+<line x1="-1.423" y1="-13.534" x2="-1.475" y2="-14.03" stroke-width="0.08">
+</line>
+</g>
+<g filter="url(#field-pilot-leather-dial-shadow-dl-pilot-black)">
+<g>
+<g class="lume" fill="#e8f0d8" stroke="#dcdde0" stroke-width="0.16" stroke-linejoin="round">
+<path d="M -1.425 -12.825 L 1.425 -12.825 L 0 -8.835 Z">
+</path>
+</g>
+<g class="lume" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" text-anchor="middle" dominant-baseline="central" fill="#e8f0d8">
+<text x="5.13" y="-8.885" font-size="2.992" font-weight="700">1</text>
+<text x="8.885" y="-5.13" font-size="2.992" font-weight="700">2</text>
+<text x="10.26" y="0" font-size="2.992" font-weight="700">3</text>
+<text x="8.885" y="5.13" font-size="2.992" font-weight="700">4</text>
+<text x="5.13" y="8.885" font-size="2.992" font-weight="700">5</text>
+<text x="0" y="10.26" font-size="2.992" font-weight="700">6</text>
+<text x="-5.13" y="8.885" font-size="2.992" font-weight="700">7</text>
+<text x="-8.885" y="5.13" font-size="2.992" font-weight="700">8</text>
+<text x="-10.26" y="0" font-size="2.992" font-weight="700">9</text>
+<text x="-8.885" y="-5.13" font-size="2.992" font-weight="700">10</text>
+<text x="-5.13" y="-8.885" font-size="2.992" font-weight="700">11</text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g data-layer="chapterRing" data-part="cr-diver42-plain-black">
+<g>
+<defs>
+<linearGradient id="field-pilot-leather-ring-cr-diver42-plain-black" gradientUnits="userSpaceOnUse" x1="-15.25" y1="-15.25" x2="15.25" y2="15.25">
+<stop offset="0" stop-color="#adadae">
+</stop>
+<stop offset="0.28" stop-color="#0e0f11">
+</stop>
+<stop offset="0.5" stop-color="#959697">
+</stop>
+<stop offset="0.72" stop-color="#0c0c0e">
+</stop>
+<stop offset="1" stop-color="#666769">
+</stop>
+</linearGradient>
+</defs>
+<path d="M -15.25 0 A 15.25 15.25 0 1 0 15.25 0 A 15.25 15.25 0 1 0 -15.25 0 Z M -13.75 0 A 13.75 13.75 0 1 0 13.75 0 A 13.75 13.75 0 1 0 -13.75 0 Z" fill="url(#field-pilot-leather-ring-cr-diver42-plain-black)" fill-rule="evenodd">
+</path>
+<circle r="13.75" fill="none" stroke="#0a0b0c" stroke-width="0.1">
+</circle>
+</g>
+</g>
+</g>
+<g data-layer="hands" data-part="hd-nh-sword">
+<g>
+<defs>
+<filter id="field-pilot-leather-hands-shadow-hd-nh-sword" x="-50%" y="-50%" width="200%" height="200%">
+<feDropShadow dx="0.25" dy="0.35" stdDeviation="0.25" flood-color="#000" flood-opacity="0.45">
+</feDropShadow>
+</filter>
+</defs>
+<g filter="url(#field-pilot-leather-hands-shadow-hd-nh-sword)">
+<g transform="rotate(304.308)">
+<polygon points="0.45,1.2 0.45,-1.02 1.05,-5.27 0,-8.5 0,-8.5 -1.05,-5.27 -0.45,-1.02 -0.45,1.2" fill="#e6e7e9" stroke="#676869" stroke-width="0.08">
+</polygon>
+<polygon class="lume" points="0.12,-1.7 0.7,-5.27 0,-7.6 0,-7.6 -0.7,-5.27 -0.12,-1.7" fill="#e8f0d8">
+</polygon>
+</g>
+<circle r="1.25" fill="#e6e7e9" stroke="#676869" stroke-width="0.08">
+</circle>
+<g transform="rotate(51.7)">
+<polygon points="0.45,1.2 0.45,-1.5 0.8,-7.75 0,-12.5 0,-12.5 -0.8,-7.75 -0.45,-1.5 -0.45,1.2" fill="#e6e7e9" stroke="#676869" stroke-width="0.08">
+</polygon>
+<polygon class="lume" points="0.12,-2.5 0.45,-7.75 0,-11.6 0,-11.6 -0.45,-7.75 -0.12,-2.5" fill="#e8f0d8">
+</polygon>
+</g>
+<circle r="0.95" fill="#e6e7e9" stroke="#676869" stroke-width="0.08">
+</circle>
+<g transform="rotate(222)">
+<polygon points="0.35,3.2 0.12,0 0.06,-13 -0.06,-13 -0.12,0 -0.35,3.2" fill="#c8302c">
+</polygon>
+<circle class="lume" cy="-9.88" r="0.62" fill="#e8f0d8" stroke="#c8302c" stroke-width="0.22">
+</circle>
+</g>
+<circle r="0.5" fill="#c8302c">
+</circle>
+</g>
+</g>
+</g>
+<g data-layer="crystal" data-part="cy-field38-flat">
+<g pointer-events="none">
+<defs>
+<linearGradient id="field-pilot-leather-glare-cy-field38-flat" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity="0.2">
+</stop>
+<stop offset="1" stop-color="#fff" stop-opacity="0">
+</stop>
+</linearGradient>
+</defs>
+<circle r="15.75" fill="#ffffff" opacity="0.015">
+</circle>
+<path d="M -14.453 -3.873 A 14.962499999999999 14.962499999999999 0 0 1 -3.873 -14.453 L -3.424 -12.779 A 13.229999999999999 13.229999999999999 0 0 0 -12.779 -3.424 Z" fill="url(#field-pilot-leather-glare-cy-field38-flat)">
+</path>
+</g>
+</g>
+</svg>

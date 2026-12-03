@@ -395,7 +395,7 @@ export const cases: SeedPart<'case'>[] = [
     crownTube: 'skx013',
     bezelSeat: 'integral',
     crystalSeat: 31.5,
-    visual: tpl('case/fluted', { finish: 'brushed', metal: '#c9ccd1', bezel: 'smooth', bevel: 'wide' }),
+    visual: tpl('case/field', { finish: 'brushed', metal: '#c9ccd1', bezel: 'flat', bevel: 'narrow' }),
   },
   {
     type: 'case',
@@ -422,6 +422,6 @@ export const cases: SeedPart<'case'>[] = [
     chapterRing: { requirement: 'none' },
     bezelSeat: 'integral',
     crystalSeat: 31.5,
-    visual: tpl('case/fluted', { finish: 'brushed', metal: '#d4d7db', bezel: 'smooth', bevel: 'narrow' }),
+    visual: tpl('case/field', { finish: 'brushed', metal: '#d4d7db', bezel: 'flat', bevel: 'narrow' }),
   },
 ];

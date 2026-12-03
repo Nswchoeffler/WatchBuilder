@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { choice, color, darken, f, lighten, polar, range } from '../util';
+import { annulus, choice, color, darken, f, lighten, polar, range } from '../util';
 import { FlutedRing, SmoothRing } from './bezel';
 import { MetalGradient, url, type MetalFinish, type Template, type TemplateProps } from './common';
 
@@ -170,11 +170,28 @@ function CaseBody({ ctx, part, params, silhouette }: TemplateProps<'case'> & { s
  * Four lugs. Each has a straight inner edge at the lug width and an outer edge that flares into
  * the case (`flare` × thickness at the root), with a rounded tip. Drawn for the top-right lug and mirrored.
  */
-function lugGeometry(R: number, lugWidth: number, lugToLug: number, t: number, flare: number) {
+function lugGeometry(R: number, lugWidth: number, lugToLug: number, t: number, flare: number, shape: LugShape = 'curved') {
   const h = lugToLug / 2;
   const xi = lugWidth / 2;
   const xo = xi + t;
   const rootY = -R * 0.55;
+  if (shape === 'angular') {
+    // Field / tool lugs: straight sides, a square tip with small chamfered corners, and an outer edge that runs
+    // in a straight line from the tip to where it meets the case edge, so the taper shows.
+    const c = Math.min(0.45, t / 5);
+    const xr = Math.min(xi + t * flare, R * 0.95);
+    const meet = -Math.sqrt(R * R - xr * xr);
+    const open = [
+      `M ${f(xi)} ${f(rootY)}`,
+      `L ${f(xi)} ${f(-h + c)}`,
+      `L ${f(xi + c)} ${f(-h)}`,
+      `L ${f(xo - c)} ${f(-h)}`,
+      `L ${f(xo)} ${f(-h + c)}`,
+      `L ${f(xr)} ${f(meet)}`,
+      `L ${f(xr)} ${f(Math.max(meet, rootY))}`,
+    ].join(' ');
+    return { h, xi, xo, rootY, tip: c, open, closed: `${open} Z` };
+  }
   const tip = Math.min(1.1, t / 2);
   const open = [
     `M ${f(xi)} ${f(rootY)}`,
@@ -187,14 +204,16 @@ function lugGeometry(R: number, lugWidth: number, lugToLug: number, t: number, f
   return { h, xi, xo, rootY, tip, open, closed: `${open} Z` };
 }
 
-function lugs(fill: string, R: number, lugWidth: number, lugToLug: number, t: number, flare: number, key: string) {
-  const { closed } = lugGeometry(R, lugWidth, lugToLug, t, flare);
+type LugShape = 'curved' | 'angular';
+
+function lugs(fill: string, R: number, lugWidth: number, lugToLug: number, t: number, flare: number, key: string, shape?: LugShape) {
+  const { closed } = lugGeometry(R, lugWidth, lugToLug, t, flare, shape);
   return QUADRANTS.map(([sx, sy]) => <path key={`${key}${sx}${sy}`} d={closed} fill={fill} transform={`scale(${sx} ${sy})`} />);
 }
 
 /** Trim for the four lugs: chamfer round the exposed edges, brushing along their length, a highlight down the middle, a hole at the spring bar. */
-function lugTrim(R: number, lugWidth: number, lugToLug: number, t: number, flare: number, springBarY: number): Trim {
-  const { h, xi, xo, rootY, open } = lugGeometry(R, lugWidth, lugToLug, t, flare);
+function lugTrim(R: number, lugWidth: number, lugToLug: number, t: number, flare: number, springBarY: number, shape?: LugShape): Trim {
+  const { h, xi, xo, rootY, open } = lugGeometry(R, lugWidth, lugToLug, t, flare, shape);
   const mid = (xi + xo) / 2;
   return {
     mirrors: QUADRANTS,
@@ -312,6 +331,51 @@ const fluted: Template<'case'> = (props) => {
   );
 };
 
+/** Brushed flat ring with polished edges: the fixed bezel of a field / tool case. */
+function FlatRing({ inner, outer, metal, gid }: { inner: number; outer: number; metal: string; gid: string }) {
+  const grain = range(Math.max(0, Math.floor((outer - inner - 0.4) / 0.3))).map((i) => inner + 0.35 + i * 0.3);
+  return (
+    <g>
+      <defs>
+        <MetalGradient id={gid} base={metal} finish="brushed" r={outer} />
+      </defs>
+      <path d={annulus(inner, outer)} fill={url(gid)} fillRule="evenodd" stroke={darken(metal, 0.5)} strokeWidth={0.18} />
+      <g fill="none" stroke={lighten(metal, 0.75)} strokeWidth={0.06} opacity={0.35}>
+        {grain.map((r) => (
+          <circle key={r} r={f(r)} />
+        ))}
+      </g>
+      {/* Polished chamfers on both edges. */}
+      <circle r={f(inner + 0.15)} fill="none" stroke={lighten(metal, 0.85)} strokeWidth={0.22} opacity={0.85} />
+      <circle r={f(outer - 0.12)} fill="none" stroke={lighten(metal, 0.7)} strokeWidth={0.16} opacity={0.6} />
+    </g>
+  );
+}
+
+/**
+ * Field / tool case: round body, long straight angular lugs, and a fixed bezel that is part of the case:
+ * flat and brushed (`flat`), or none, so the case top runs to the crystal.
+ */
+const field: Template<'case'> = (props) => {
+  const { layout, id } = props.ctx;
+  const R = layout.caseRadius;
+  const bezel = choice(props.params, 'bezel', ['flat', 'none'], 'flat');
+  const metal = color(props.params, 'metal', '#c9ccd1');
+  const inner = layout.bezelInnerRadius;
+  const outer = layout.bezelOuterRadius;
+  return (
+    <CaseBody
+      {...props}
+      silhouette={(fill) => ({
+        shapes: [<circle key="body" r={R} fill={fill} />, ...lugs(fill, R, layout.lugWidth, layout.lugToLug, 2.8, 2.0, 'lug', 'angular')],
+        trim: lugTrim(R, layout.lugWidth, layout.lugToLug, 2.8, 2.0, layout.springBarY, 'angular'),
+        rings: [bezel === 'none' ? inner + 0.2 : outer + 0.2, R - 0.2],
+        detail: bezel === 'flat' ? <FlatRing inner={inner} outer={outer} metal={metal} gid={id(`case-bezel-${props.part.id}`)} /> : undefined,
+      })}
+    />
+  );
+};
+
 const octagon: Template<'case'> = (props) => {
   const { layout, id } = props.ctx;
   const { part, params } = props;
@@ -379,4 +443,5 @@ export const caseTemplates: Record<string, Template<'case'>> = {
   'case/fluted': fluted,
   'case/octagon': octagon,
   'case/cushion': cushion,
+  'case/field': field,
 };

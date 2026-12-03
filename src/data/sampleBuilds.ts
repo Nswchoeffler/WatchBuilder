@@ -181,4 +181,12 @@ export const SAMPLE_BUILDS: SampleBuild[] = [
       chapterRing: 'cr-mid-silver', crystal: 'cy-fluted36-flat', crown: 'cw-fluted36', strap: 'st-oyster-20',
     },
   },
+  {
+    id: 'field-pilot-leather',
+    name: 'Field 38, Pilot on Leather',
+    slots: {
+      case: 'cs-field38-38', movement: 'mv-nh35', dial: 'dl-pilot-black', hands: 'hd-nh-sword', chapterRing: 'cr-diver42-plain-black',
+      crystal: 'cy-field38-flat', crown: 'cw-skx013-coin-6', strap: 'st-leather-20-brown',
+    },
+  },
 ];

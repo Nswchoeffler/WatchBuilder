@@ -1,6 +1,6 @@
 # Mod Watch Mockup Builder — Full Plan
 
-_Last updated 2026-12-03. Phases 0–5 done: Phase 4 verified in a browser 2026-09-22, 5.2 on 2026-09-24, and the rest of Phase 5 (part editor, packs, share links) on 2026-10-23; Phase 6.2 variant pass done 2026-09-18 (112 parts); Miyota case, ETA dial and VH31 adapter added 2026-10-27 (114 parts); sourced parts pass the same day (135 parts); 2026-10-28: golden images, perf budget, picker thumbnails, dial print, uploaded lume, NH39 / NH70 / NH72 with schema v3 (140 parts, 30 rules); 2026-11-08: Miyota 8215 case abandoned, three unverified cases with placeholder crystals (150 parts), then the octagon dial sourced with four colour variants and elongated hands (155 parts); 2026-11-25: deployed to GitHub Pages; 2026-12-03: docs caught up (709 tests, 20 sample builds)._
+_Last updated 2026-12-03. Phases 0–5 done: Phase 4 verified in a browser 2026-09-22, 5.2 on 2026-09-24, and the rest of Phase 5 (part editor, packs, share links) on 2026-10-23; Phase 6.2 variant pass done 2026-09-18 (112 parts); Miyota case, ETA dial and VH31 adapter added 2026-10-27 (114 parts); sourced parts pass the same day (135 parts); 2026-10-28: golden images, perf budget, picker thumbnails, dial print, uploaded lume, NH39 / NH70 / NH72 with schema v3 (140 parts, 30 rules); 2026-11-08: Miyota 8215 case abandoned, three unverified cases with placeholder crystals (150 parts), then the octagon dial sourced with four colour variants and elongated hands (155 parts); 2026-11-25: deployed to GitHub Pages; 2026-12-03: docs caught up, then a `case/field` drawing for the two field cases (713 tests, 21 sample builds)._
 
 ## 1. Context
 
@@ -28,7 +28,7 @@ A tool for designing mockups of modded watches from real parts: movement, case, 
 
 - **Hosted:** https://nswchoeffler.github.io/WatchBuilder/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`; `vite.config.ts` reads `PAGES_BASE`, so local dev stays at `/`). Storage is per origin: builds and packs made on `localhost` don't appear on the hosted site. Move them with pack and build exports.
 - **Runs:** `npm run dev` → Builds library (`#/builds`), builder (`#/build/:id`), compare (`#/compare?ids=…`), parts catalog (`#/catalog`), packs (`#/packs`), shared build (`#/share/…`), part editor (`#/part/new?type=…`, `#/part/:packId/:partId`).
-- **Checks:** `npm test` (709 tests), `npm run lint`, `npm run build`, `npm run golden:check` (sample drawings against `test/golden/`; `npm run golden:update` to accept an intended change), `npm run bench` (performance), `npm run previews` (renders sample builds to PNG via resvg), `npm run catalog:report -- --out docs/catalog-report.md` (catalog coverage report).
+- **Checks:** `npm test` (713 tests), `npm run lint`, `npm run build`, `npm run golden:check` (sample drawings against `test/golden/`; `npm run golden:update` to accept an intended change), `npm run bench` (performance), `npm run previews` (renders sample builds to PNG via resvg), `npm run catalog:report -- --out docs/catalog-report.md` (catalog coverage report).
 - **Git:** committed on `main`, remote github.com/Nswchoeffler/WatchBuilder (private). CI in `.github/workflows/ci.yml`, Pages deploy in `.github/workflows/pages.yml`.
 - **Browser-verified 2026-09-22:** all five Phase 4 acceptance criteria plus PNG export, walked through by the user in a real browser. Automated tests still run in jsdom and drawings are still reviewed via resvg previews, so new UI work needs its own browser pass.
 - **Browser-verified 2026-10-23:** all four Phase 5 acceptance criteria (see 5.5), driven in Chrome. That run found and fixed two bugs:
@@ -354,7 +354,7 @@ wasn't available).
   field case with dial dots, added to `MOD_BUILD_CASES`). Ids: `cs-diver38-slim`, `cs-field38-38`, `cs-field38-miyota`,
   `bz-diver38-slim`, `in-diver38-slim-*`, `cy-diver38-slim-*`, `cy-field38-flat`. Browser-checked 2026-11-08 in Chrome (one share
   link per case): all three render, crown positions as listed, Diver 38 and Field 38 "fits", the Miyota field case "warnings" (dial
-  dots), no console errors. Both field cases borrow the dress `case/fluted` drawing; a real field-case template is still to do.
+  dots), no console errors. Both field cases first borrowed the dress `case/fluted` drawing; since 2026-12-03 they use `case/field` (straight angular lugs tapering into the case, a brushed flat fixed bezel with polished edges, or `bezel: none`), covered by the `field-pilot-leather` sample build.
 - **The cases and what they lack:**
   - namokiMODS **NMK949 Miyota Field** (38 / 46.9 lug-to-lug / 9.15 total / lugs 20, integrated rehaut, SKX013 crowns, Seiko
     no-date dials with dial dots, Miyota 9 series only) and **NMK932 Field** (NH; 38 / 46.5 / 9.2 without caseback / lugs 20,
