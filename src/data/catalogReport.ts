@@ -28,6 +28,8 @@ export interface SearchOptions {
   mods?: readonly ModFlag[];
   /** Stop after this many builds. */
   limit?: number;
+  /** Give up after trying this many parts in total, for callers that can't wait for an exhaustive search. */
+  maxSteps?: number;
 }
 
 /**
@@ -35,7 +37,8 @@ export interface SearchOptions {
  * Depth-first over the slots; a rule runs as soon as every slot it reads has been decided
  * (filled, or left empty because the parts chosen so far don't require it), and an error prunes the branch.
  */
-export function findBuilds(source: PartSource, fixed: Slots, { allowMods = false, mods, limit = 1 }: SearchOptions = {}): Slots[] {
+export function findBuilds(source: PartSource, fixed: Slots, { allowMods = false, mods, limit = 1, maxSteps = Infinity }: SearchOptions = {}): Slots[] {
+  let steps = 0;
   const flags = mods ?? (allowMods ? ALL_FLAGS : []);
   // Fixed parts first, so a part that fits nothing fails at once instead of after a full search.
   const order = [...SEARCH_ORDER].sort((a, b) => Number(!fixed[a]) - Number(!fixed[b]));
@@ -57,7 +60,7 @@ export function findBuilds(source: PartSource, fixed: Slots, { allowMods = false
   };
 
   const visit = (depth: number): void => {
-    if (found.length >= limit) return;
+    if (found.length >= limit || steps > maxSteps) return;
     if (depth === order.length) {
       const report = evaluate({ slots, flags: [...flags] }, source);
       if (report.status === 'valid' || report.status === 'warnings') found.push({ ...slots });
@@ -68,6 +71,7 @@ export function findBuilds(source: PartSource, fixed: Slots, { allowMods = false
     // Rules that become checkable once this slot is decided.
     const ready = RULES.filter((r) => r.slots.includes(slot) && r.slots.every((s) => decided.has(s)));
     for (const { ref, part } of options.get(slot)!) {
+      if (++steps > maxSteps) break;
       slots[slot] = ref;
       parts[slot] = part;
       if (!ready.some(blocked)) visit(depth + 1);

@@ -1,4 +1,5 @@
 import type { Catalog } from '../../data/catalog';
+import { findBuilds } from '../../data/catalogReport';
 import { candidatesFor, evaluate, requiredSlots, resolveParts, type BuildReport, type ResolvedParts } from '../../domain/rules';
 import type { Part, PartOf, PartRef, PartType, Slot } from '../../domain/schemas';
 import { sortCandidates } from '../builder/useCandidates';
@@ -62,6 +63,7 @@ export function referenceBuild(draft: Part, catalog: Catalog, replaces?: PartRef
     if (part?.type === slot) slots[slot] = ref;
   }
 
+  const fixed = { ...slots };
   for (const slot of SLOT_ORDER) {
     if (slots[slot]) continue;
     const { parts } = resolveParts({ slots, flags: [] }, source);
@@ -71,9 +73,22 @@ export function referenceBuild(draft: Part, catalog: Catalog, replaces?: PartRef
     else unfilled.push(slot);
   }
 
+  // Filling one slot at a time can paint itself into a corner: an early pick (say, a movement whose dial feet no
+  // 3.8-crown dial has) leaves nothing for a later slot. Then search for a whole build around the fixed parts.
+  if (unfilled.length > 0) {
+    const [found] = findBuilds(source, fixed, { maxSteps: SEARCH_STEPS });
+    if (found) {
+      const build = { slots: found, flags: [] };
+      return { slots: found, parts: resolveParts(build, source).parts, report: evaluate(build, source), unfilled: [] };
+    }
+  }
+
   const build = { slots, flags: [] };
   return { slots, parts: resolveParts(build, source).parts, report: evaluate(build, source), unfilled };
 }
+
+/** Enough for the core catalog to find a build when one exists, small enough not to stall typing when none does. */
+const SEARCH_STEPS = 20_000;
 
 /** The parts around the draft, ready to pin into the next preview. */
 export function companionsOf(preview: ReferencePreview, type: PartType): Partial<Record<Slot, PartRef>> {

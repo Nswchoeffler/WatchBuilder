@@ -65,11 +65,22 @@ describe('referenceBuild', () => {
     expect(parts.case).toBeDefined();
   });
 
-  it('reports slots nothing in the catalog can fill', () => {
+  it('reports slots nothing in the catalog can fill, without a long search', () => {
     // A case with a seat no bezel in the catalog matches can't complete a build.
     const odd = { ...blankPart('case', 'cs-draft'), bezelSeat: 'nothing-fits-this' };
+    const start = performance.now();
     const { unfilled } = referenceBuild(odd, catalog);
     expect(unfilled).toContain('bezel');
+    // The fallback search is capped, so a hopeless part doesn't stall the editor.
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
+  /** Filling slots one at a time left the Field 38 (crown 3.8) with no dial: the first movement picked had no dial for that crown. */
+  it('finds a complete build when filling slot by slot reaches a dead end', () => {
+    const field = catalog.get({ packId: 'core', partId: 'cs-field38-38' })!;
+    const { unfilled, report } = referenceBuild({ ...field, id: 'cs-field38-38-copy' }, catalog);
+    expect(unfilled).toEqual([]);
+    expect(['valid', 'warnings']).toContain(report.status);
   });
 });
 
